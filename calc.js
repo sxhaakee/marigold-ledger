@@ -23,3 +23,8 @@ if(typeof module!=='undefined')module.exports={incomeTax,setAside,mileage,payoff
 else{window.$n=id=>{const v=parseFloat(String(document.getElementById(id).value).replace(/[$,\s]/g,''));return isFinite(v)&&v>0?v:0};
 window.usd=n=>'$'+Math.round(n).toLocaleString('en-US');window.put=(id,v)=>{document.getElementById(id).textContent=v};
 window.live=f=>{document.querySelector('.tool').addEventListener('input',f);f()}}
+// New Year price: NEWYEAR is 30% off until Jan 15, 11:59 PM Pacific. After that the page falls back to normal prices and links.
+if(typeof window!=='undefined'){const SALE=Date.now()<Date.parse('2027-01-16T07:59:59Z'),L='https://marigoldledger.gumroad.com/l/';
+window.money=p=>{const v=SALE?p*.7:p;return '$'+(Number.isInteger(v)?v:v.toFixed(2))};
+window.price=r=>{(r||document).querySelectorAll('[data-slug]').forEach(a=>{a.href=L+a.dataset.slug+(SALE?'/NEWYEAR':'')});(r||document).querySelectorAll('[data-price]').forEach(e=>{e.textContent=money(+e.dataset.price)});(r||document).querySelectorAll('[data-was]').forEach(e=>{e.hidden=!SALE;})};
+price();const d=document.querySelector('.deal');if(d)d.hidden=!SALE}
